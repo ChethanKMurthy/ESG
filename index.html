@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura ESG - AI-Powered ESG Consulting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e7eb;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top, rgba(16, 185, 129, 0.1), transparent 40%);
+        }
+        .feature-card {
+            background: rgba(31, 41, 55, 0.3);
+            border: 1px solid rgba(75, 85, 99, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(16, 185, 129, 0.7);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1);
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.7);
+        }
+        /* Animation Classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Chatbot styles */
+        .chat-bubble {
+            animation: bubble-in 0.5s ease-out forwards;
+        }
+        @keyframes bubble-in {
+            0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #9ca3af;
+            animation: typing-bounce 1.2s infinite ease-in-out;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing-bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-sm border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-emerald-400">Aura<span class="text-gray-300">ESG</span></h1>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#features" class="text-gray-300 hover:text-emerald-400 transition-colors">Features</a>
+                <a href="#demo" class="text-gray-300 hover:text-emerald-400 transition-colors">Demo</a>
+                <a href="#contact" class="text-gray-300 hover:text-emerald-400 transition-colors">Contact</a>
+            </nav>
+            <button class="bg-emerald-500 text-white px-5 py-2 rounded-lg font-semibold cta-button">Get Started</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center text-center pt-20 px-6 hero-gradient overflow-hidden">
+            <div class="container mx-auto">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-emerald-400 fade-in-up">Navigate ESG Complexity with AI</h2>
+                    <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto fade-in-up" style="transition-delay: 200ms;">AuraESG provides intelligent insights, automates reporting, and helps you build a sustainable future, effortlessly.</p>
+                    <div class="fade-in-up" style="transition-delay: 400ms;">
+                         <a href="#demo" class="bg-emerald-500 text-white px-8 py-4 rounded-lg font-semibold text-lg inline-block cta-button">
+                            See The AI in Action
+                        </a>
+                    </div>
+                </div>
+                 <!-- Animated Globe/Abstract Element -->
+                <div class="absolute inset-0 -z-10 overflow-hidden">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px]">
+                        <div class="w-full h-full rounded-full border-2 border-emerald-500/10 animate-[spin_40s_linear_infinite]"></div>
+                        <div class="absolute top-0 left-0 w-full h-full rounded-full border-2 border-emerald-500/10 animate-[spin_50s_linear_infinite_reverse]"></div>
+                        <div class="absolute top-1/4 left-1/4 w-1/2 h-1/2 rounded-full bg-emerald-500/5 blur-3xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-24 bg-[#0F0F0F]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold mb-2 fade-in-up">Unlock Your ESG Potential</h3>
+                    <p class="text-gray-400 max-w-2xl mx-auto fade-in-up" style="transition-delay: 150ms;">From data analysis to stakeholder reporting, we've got you covered.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="feature-card p-8 rounded-xl fade-in-up" style="transition-delay: 300ms;">
+                        <div class="text-emerald-400 mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                        </div>
+                        <h4 class="text-2xl font-semibold mb-3">Automated Reporting</h4>
+                        <p class="text-gray-400">Generate GRI, SASB, and TCFD compliant reports in minutes. Our AI drafts narratives, fills data templates, and ensures accuracy.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="feature-card p-8 rounded-xl fade-in-up" style="transition-delay: 450ms;">
+                        <div class="text-emerald-400 mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        </div>
+                        <h4 class="text-2xl font-semibold mb-3">Real-time Insights</h4>
+                        <p class="text-gray-400">Connect your data sources and get a live pulse on your ESG performance. Identify risks and opportunities as they emerge.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="feature-card p-8 rounded-xl fade-in-up" style="transition-delay: 600ms;">
+                       <div class="text-emerald-400 mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V4a2 2 0 012-2h8a2 2 0 012 2v4z" /></svg>
+                        </div>
+                        <h4 class="text-2xl font-semibold mb-3">Strategy Co-pilot</h4>
+                        <p class="text-gray-400">Use our AI to benchmark against peers, model the impact of initiatives, and build a data-driven ESG strategy that impresses investors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Demo Section -->
+        <section id="demo" class="py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold mb-2 fade-in-up">Interact with AuraESG</h3>
+                    <p class="text-gray-400 max-w-2xl mx-auto fade-in-up" style="transition-delay: 150ms;">Ask a question and see how our AI provides instant, actionable ESG advice. Try asking "How can we reduce our Scope 2 emissions?"</p>
+                </div>
+                <div class="max-w-3xl mx-auto bg-gray-900/50 border border-gray-700/50 rounded-2xl shadow-2xl shadow-emerald-900/20 overflow-hidden fade-in-up" style="transition-delay: 300ms;">
+                    <div class="p-4 border-b border-gray-700/50">
+                        <h4 class="text-lg font-semibold text-center text-emerald-300">AuraESG Consultant</h4>
+                    </div>
+                    <div id="chat-window" class="p-6 h-96 overflow-y-auto space-y-6">
+                        <!-- Chat messages will be appended here -->
+                        <div class="flex justify-start chat-bubble">
+                            <div class="bg-gray-700 rounded-lg p-3 max-w-md">
+                                <p class="text-white">Hello! I'm Aura, your AI-powered ESG assistant. How can I help you improve your sustainability strategy today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-900/80 border-t border-gray-700/50">
+                        <div class="flex items-center space-x-3">
+                            <input id="chat-input" type="text" placeholder="Type your question here..." class="w-full bg-gray-800 border-gray-700 rounded-lg p-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
+                            <button id="send-btn" class="bg-emerald-500 text-white p-3 rounded-lg cta-button">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Footer -->
+        <footer id="contact" class="bg-[#0F0F0F] border-t border-gray-800 py-12">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl font-bold mb-3 fade-in-up">Ready to Transform Your ESG Strategy?</h3>
+                <p class="text-gray-400 mb-8 fade-in-up" style="transition-delay: 150ms;">Join leading companies in building a more sustainable and profitable future.</p>
+                <div class="fade-in-up" style="transition-delay: 300ms;">
+                    <button class="bg-emerald-500 text-white px-8 py-4 rounded-lg font-semibold text-lg cta-button">
+                        Request a Personalized Demo
+                    </button>
+                </div>
+                <p class="text-gray-500 mt-12">&copy; 2025 AuraESG. All Rights Reserved.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        // --- Scroll Animations ---
+        const animatedElements = document.querySelectorAll('.fade-in-up');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: unobserve after animation
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, {
+            threshold: 0.1 
+        });
+
+        animatedElements.forEach(el => {
+            observer.observe(el);
+        });
+        
+        // --- Chatbot Logic ---
+        const chatWindow = document.getElementById('chat-window');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        
+        const aiResponses = {
+            "default": "That's an excellent question. Reducing Scope 2 emissions, which are indirect emissions from purchased electricity, is a key lever for decarbonization. A common strategy involves a multi-pronged approach: <br><br>1. **Energy Efficiency:** Implementing LED lighting, upgrading HVAC systems, and optimizing machinery can significantly reduce overall electricity consumption.<br>2. **Renewable Energy Procurement:** You can purchase Renewable Energy Certificates (RECs) or enter into Power Purchase Agreements (PPAs) with renewable energy suppliers.<br>3. **On-site Generation:** Installing solar panels on your facilities can provide a direct source of clean energy. <br><br>We can model the financial and environmental impact of each of these options for your specific operational footprint. Would you like to explore that?",
+            "hello": "Hello! I am ready to assist with any ESG-related queries you might have. Feel free to ask about reporting standards, sustainability initiatives, or peer benchmarking.",
+            "thanks": "You're very welcome! Is there anything else I can help you with? I can also help draft policy documents or analyze supply chain risks.",
+            "bye": "Goodbye! Feel free to return anytime you need ESG insights. Have a productive day."
+        };
+
+        const handleSendMessage = () => {
+            const userMessage = chatInput.value.trim();
+            if (!userMessage) return;
+
+            // Display user message
+            const userBubble = document.createElement('div');
+            userBubble.className = 'flex justify-end chat-bubble';
+            userBubble.innerHTML = `<div class="bg-emerald-600 rounded-lg p-3 max-w-md"><p class="text-white">${userMessage}</p></div>`;
+            chatWindow.appendChild(userBubble);
+            
+            chatInput.value = '';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            // AI response
+            setTimeout(() => {
+                // Show typing indicator
+                const typingIndicator = document.createElement('div');
+                typingIndicator.className = 'flex justify-start chat-bubble typing-indicator-container';
+                typingIndicator.innerHTML = `
+                    <div class="bg-gray-700 rounded-lg p-3 max-w-md">
+                        <div class="typing-indicator"><span></span><span></span><span></span></div>
+                    </div>
+                `;
+                chatWindow.appendChild(typingIndicator);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+
+                setTimeout(() => {
+                    // Remove typing indicator and show response
+                    chatWindow.removeChild(typingIndicator);
+
+                    let responseText = aiResponses.default;
+                    const lowerUserMessage = userMessage.toLowerCase();
+                    if (lowerUserMessage.includes('hello') || lowerUserMessage.includes('hi')) {
+                        responseText = aiResponses.hello;
+                    } else if (lowerUserMessage.includes('thanks') || lowerUserMessage.includes('thank you')) {
+                        responseText = aiResponses.thanks;
+                    } else if (lowerUserMessage.includes('bye')) {
+                        responseText = aiResponses.bye;
+                    }
+                
+                    const aiBubble = document.createElement('div');
+                    aiBubble.className = 'flex justify-start chat-bubble';
+                    aiBubble.innerHTML = `<div class="bg-gray-700 rounded-lg p-3 max-w-md"><p class="text-white">${responseText}</p></div>`;
+                    chatWindow.appendChild(aiBubble);
+                    chatWindow.scrollTop = chatWindow.scrollHeight;
+                }, 1500 + Math.random() * 500); // Simulate thinking time
+            }, 500);
+        };
+
+        sendBtn.addEventListener('click', handleSendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSendMessage();
+            }
+        });
+    });
+    </script>
+</body>
+</html>
